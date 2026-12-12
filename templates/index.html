@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuan Film: Prediksi Pendapatan Box Office</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D1020;--card:#171B30;--card2:#1E2340;--line:#2A3052;--ink:#F2F4FA;--muted:#9AA3C4;--gold:#F2B632;--coral:#FF6B5B;--teal:#3DD6A3;--err:#FF8A80}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;
+ background:radial-gradient(900px 420px at 78% -80px,rgba(242,182,50,.20),transparent 70%),radial-gradient(700px 400px at -10% 30%,rgba(255,107,91,.12),transparent 70%),var(--bg)}
+.pita{height:16px;background:repeating-linear-gradient(90deg,var(--bg) 0 14px,transparent 14px 28px),var(--gold);opacity:.9}
+.wrap{max-width:1080px;margin:0 auto;padding:36px 20px 64px}
+.hero{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between;margin-bottom:28px}
+h1{font:800 clamp(34px,6.2vw,60px)/1 "Bricolage Grotesque",system-ui,sans-serif;margin:0;max-width:13ch}
+h1 span{color:var(--gold)}
+.lead{color:var(--muted);max-width:40ch;margin:0}
+h2{font:800 22px "Bricolage Grotesque",sans-serif;margin:0 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.preset{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.preset b{width:100%;font-size:14px;color:var(--muted);font-weight:600}
+.chip{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:500 14px Figtree,sans-serif;cursor:pointer;transition:border-color .15s,transform .15s}
+.chip{text-decoration:none;display:inline-block}.chip:hover{border-color:var(--gold);transform:translateY(-1px)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:5px}
+.hint{font-weight:400;color:var(--muted);margin-left:6px;font-size:13px}
+input[type=number],select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#0F1328;color:var(--ink);font:inherit}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cek{display:flex;gap:10px;align-items:center}
+.cek input{width:20px;height:20px;accent-color:var(--gold)}
+.cta{grid-column:1/-1;background:var(--gold);color:#1A1405;border:0;border-radius:12px;padding:15px;font:800 17px "Bricolage Grotesque",sans-serif;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(242,182,50,.28)}
+.galat{grid-column:1/-1;background:rgba(255,138,128,.1);border-left:4px solid var(--err);padding:10px 14px;border-radius:8px;color:var(--err);font-size:15px}
+.galat ul{margin:0;padding-left:18px}
+.tiket{position:sticky;top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.atas{background:var(--gold);color:#1A1405;padding:13px 20px;font:800 17px "Bricolage Grotesque",sans-serif;display:flex;justify-content:space-between}
+.isi{padding:22px 20px}
+.garis{position:relative;border-top:2px dashed var(--line)}
+.garis::before,.garis::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--bg)}
+.garis::before{left:-11px}.garis::after{right:-11px}
+.usd{font-size:14px;font-weight:600;color:var(--muted)}
+.angka{font:800 clamp(30px,4.4vw,40px)/1.1 "Bricolage Grotesque",sans-serif;word-break:break-all}
+.kosong{color:var(--muted);margin:0}
+.lencana{display:inline-block;margin-top:12px;padding:5px 12px;border-radius:999px;font-size:14px;font-weight:600}
+.hijau{background:rgba(61,214,163,.15);color:var(--teal)}.kuning{background:rgba(242,182,50,.16);color:var(--gold)}.merah{background:rgba(255,107,91,.16);color:var(--coral)}
+.roi{margin:12px 0 0;color:var(--muted);font-size:14px}.roi b{color:var(--ink)}
+.salin{margin-top:14px;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:8px 14px;font:500 14px Figtree,sans-serif;cursor:pointer}
+.salin:hover{border-color:var(--gold)}
+.info{padding:16px 20px;font-size:14px;color:var(--muted)}
+.info dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
+.info dt{font-weight:600;color:var(--ink)}.info dd{margin:0}
+.analisis{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.kolom12{display:flex;gap:6px;align-items:flex-end;height:170px;padding-top:22px}
+.kol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;color:var(--muted);position:relative}
+.bar{width:100%;border-radius:6px 6px 0 0;background:#363D6B;transform-origin:bottom;animation:naik .7s ease-out both}
+.kol.terbaik .bar{background:var(--gold)}.kol.dipilih .bar{outline:2px solid var(--ink);outline-offset:1px}
+.kol em{font-style:normal;position:absolute;top:-4px;font-size:11px;color:var(--gold);white-space:nowrap;font-weight:600}
+.kol span{margin-top:6px}
+.gbaris{display:grid;grid-template-columns:84px 1fr 96px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.gtrack{height:12px;background:var(--card2);border-radius:99px;overflow:hidden}
+.gbar{height:100%;border-radius:99px;background:#5A64A8;transform-origin:left;animation:lebar .7s ease-out both}
+.gbaris.dipilih .gbar{background:var(--gold)}.gbaris.dipilih{font-weight:600}
+.gbaris small{text-align:right;color:var(--muted)}
+.insight{margin:14px 0 0;padding:10px 14px;background:var(--card2);border-radius:10px;font-size:14px}
+.riwayat{margin-top:24px}
+.rw{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.rw b{font-weight:600}.rw span{color:var(--muted)}
+.hapus{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;font-size:13px;padding:0;margin-top:8px}
+.baru{animation:muncul .5s ease-out}
+@keyframes muncul{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes naik{from{transform:scaleY(0)}to{transform:none}}
+@keyframes lebar{from{transform:scaleX(0)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.baru,.bar,.gbar{animation:none}.chip,.cta{transition:none}}
+@media (max-width:860px){.grid,.analisis{grid-template-columns:1fr}.tiket{position:static}}
+@media (max-width:480px){form{grid-template-columns:1fr}.gbaris{grid-template-columns:70px 1fr 80px}}
+</style>
+</head>
+<body>
+<div class="pita" aria-hidden="true"></div>
+<main class="wrap">
+  <header class="hero">
+    <h1>Berapa <span>cuan</span> filmmu di bioskop?</h1>
+    <p class="lead">Isi data film, atau pilih contoh di bawah. Model machine learning memperkirakan pendapatannya, lalu membandingkan bulan rilis dan genre terbaik.</p>
+    <a class="chip" href="/massal">Prediksi massal dari CSV</a>
+  </header>
+
+  {% if err_model %}<div class="galat" role="alert" style="margin-bottom:16px">Model gagal dimuat: {{ err_model }}</div>{% endif %}
+
+  <div class="grid">
+    <section class="card" aria-labelledby="jf">
+      <h2 id="jf">Data film</h2>
+      <p class="sub">Semua angka bisa kamu ubah.</p>
+      <div class="preset">
+        <b>Coba contoh cepat</b>
+        <button type="button" class="chip" data-p="blockbuster">Blockbuster aksi</button>
+        <button type="button" class="chip" data-p="indie">Drama indie</button>
+        <button type="button" class="chip" data-p="horor">Horor hemat</button>
+        <button type="button" class="chip" data-p="keluarga">Komedi keluarga</button>
+      </div>
+      <form method="post" action="/" novalidate>
+        {% if galat %}<div class="galat" role="alert"><ul>{% for g in galat %}<li>{{ g }}</li>{% endfor %}</ul></div>{% endif %}
+        {% for f in fields %}
+        <div>
+          <label for="{{ f['name'] }}">{{ f['label'] }}{% if f['hint'] %}<span class="hint">{{ f['hint'] }}</span>{% endif %}</label>
+          <input id="{{ f['name'] }}" name="{{ f['name'] }}" type="number" step="any" inputmode="decimal"
+                 min="{{ f['min'] }}" max="{{ f['max'] }}" value="{{ nilai[f['name']] }}" required>
+        </div>
+        {% endfor %}
+        <div>
+          <label for="bulan">Bulan rilis</label>
+          <select id="bulan" name="bulan">{% for b in bulan %}<option value="{{ loop.index }}" {% if nilai['bulan']|string == loop.index|string %}selected{% endif %}>{{ b }}</option>{% endfor %}</select>
+        </div>
+        <div>
+          <label for="genre">Genre utama</label>
+          <select id="genre" name="genre">{% for g in genres %}<option value="{{ g }}" {% if nilai['genre'] == g %}selected{% endif %}>{{ g }}</option>{% endfor %}</select>
+        </div>
+        <div>
+          <label for="bahasa">Bahasa asli film</label>
+          <select id="bahasa" name="bahasa">{% for k, v in bahasa.items() %}<option value="{{ k }}" {% if nilai['bahasa'] == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+        </div>
+        <div class="cek">
+          <input type="checkbox" id="koleksi" name="koleksi" {% if nilai['koleksi'] %}checked{% endif %}>
+          <label for="koleksi" style="margin:0">Bagian dari seri atau waralaba</label>
+        </div>
+        <button class="cta" type="submit">Prediksi pendapatan</button>
+      </form>
+    </section>
+
+    <aside class="tiket {% if hasil %}baru{% endif %}" aria-live="polite" id="tiket"
+      {% if hasil %}data-angka="{{ hasil.mentah }}" data-budget="{{ nilai['budget'] }}" data-genre="{{ nilai['genre'] }}" data-bulan="{{ nilai['bulan'] }}" data-tahun="{{ nilai['release_year'] }}"{% endif %}>
+      <div class="atas"><span>Estimasi pendapatan</span><span aria-hidden="true">★</span></div>
+      <div class="isi">
+        {% if hasil %}
+          <div class="usd">US$</div>
+          <div class="angka" id="angka" data-nilai="{{ hasil.mentah }}">{{ hasil.angka }}</div>
+          <span class="lencana {{ hasil.kelas_roi }}">{{ hasil.teks_roi }}</span>
+          <p class="roi">Pendapatan sekitar <b>{{ hasil.roi }}× budget</b>. Biasanya film perlu sekitar 2× budget untuk balik modal setelah bagi hasil bioskop.</p>
+          <button type="button" class="salin" id="salin" data-teks="Estimasi pendapatan film: US$ {{ hasil.angka }} ({{ hasil.roi }}× budget), bulan rilis terbaik: {{ gbulan|selectattr('terbaik')|map(attribute='penuh')|first }}.">Salin ringkasan</button>
+        {% else %}
+          <p class="kosong">Hasil prediksi akan muncul di sini. Coba pilih salah satu contoh cepat, lalu tekan tombol Prediksi.</p>
+        {% endif %}
+      </div>
+      <div class="garis"></div>
+      <div class="info">
+        <dl>
+          <dt>Model</dt><dd>{{ metrik.get('model', 'Regresi') }}</dd>
+          {% if metrik.get('r2') is not none %}<dt>R²</dt><dd>{{ metrik['r2'] }}</dd>{% endif %}
+          {% if metrik.get('rmse') is not none %}<dt>RMSE</dt><dd>{{ metrik['rmse'] }}</dd>{% endif %}
+          {% if metrik.get('mae') is not none %}<dt>MAE</dt><dd>{{ metrik['mae'] }}</dd>{% endif %}
+        </dl>
+        <p style="margin:10px 0 0">Ini perkiraan kasar, karena pendapatan film dipengaruhi banyak faktor yang tidak ada di data.</p>
+      </div>
+    </aside>
+  </div>
+
+  {% if hasil %}
+  <section class="analisis baru" aria-label="Analisis skenario">
+    <div class="card">
+      <h2>Bulan rilis terbaik</h2>
+      <p class="sub">Estimasi untuk filmmu jika dirilis di tiap bulan. Kolom emas adalah yang tertinggi.</p>
+      <div class="kolom12">
+        {% for b in gbulan %}
+        <div class="kol {% if b.terbaik %}terbaik{% endif %} {% if b.dipilih %}dipilih{% endif %}" title="{{ b.penuh }}: {{ b.nilai }}">
+          {% if b.terbaik %}<em>{{ b.nilai }}</em>{% endif %}
+          <div class="bar" style="height:{{ b.persen }}%"></div><span>{{ b.nama }}</span>
+        </div>
+        {% endfor %}
+      </div>
+      <p class="insight">{{ hasil.info_bulan }}</p>
+    </div>
+    <div class="card">
+      <h2>Genre mana yang paling cuan?</h2>
+      <p class="sub">Data filmmu sama, hanya genrenya yang diganti.</p>
+      {% for g in ggenre %}
+      <div class="gbaris {% if g.dipilih %}dipilih{% endif %}">
+        <span>{{ g.nama }}</span>
+        <div class="gtrack"><div class="gbar" style="width:{{ g.persen }}%"></div></div>
+        <small>{{ g.nilai }}</small>
+      </div>
+      {% endfor %}
+      <p class="insight">Genre dengan estimasi tertinggi: <b>{{ hasil.genre_terbaik }}</b>.</p>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="card riwayat" id="riwayat" hidden>
+    <h2>Riwayat prediksi</h2>
+    <p class="sub">Tersimpan di browser ini saja.</p>
+    <div id="daftar"></div>
+    <button type="button" class="hapus" id="hapus">Hapus riwayat</button>
+  </section>
+</main>
+
+<script>
+(function(){
+  var P={blockbuster:{budget:180000000,runtime:140,popularity:60,cast_size:60,crew_size:300,release_year:2015,bulan:5,genre:"Action",bahasa:"en",koleksi:true},
+    indie:{budget:8000000,runtime:105,popularity:10,cast_size:20,crew_size:40,release_year:2014,bulan:10,genre:"Drama",bahasa:"en",koleksi:false},
+    horor:{budget:5000000,runtime:95,popularity:12,cast_size:15,crew_size:35,release_year:2016,bulan:10,genre:"Horror",bahasa:"en",koleksi:false},
+    keluarga:{budget:40000000,runtime:100,popularity:14,cast_size:30,crew_size:80,release_year:2013,bulan:12,genre:"Comedy",bahasa:"en",koleksi:false}};
+  document.querySelectorAll(".chip").forEach(function(b){b.addEventListener("click",function(){
+    var p=P[b.dataset.p];Object.keys(p).forEach(function(k){var el=document.getElementById(k==="bulan"?"bulan":k);if(!el)return;
+      if(el.type==="checkbox")el.checked=p[k];else el.value=p[k];});
+    document.querySelector(".cta").focus();});});
+
+  var a=document.getElementById("angka");
+  if(a){var t=+a.dataset.nilai,m=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(!m){var s=null;a.textContent="0";(function f(ts){if(!s)s=ts;var r=Math.min((ts-s)/900,1),e=1-Math.pow(1-r,3);
+      a.textContent=Math.round(t*e).toLocaleString("id-ID");if(r<1)requestAnimationFrame(f);})(performance.now());}}
+
+  var sb=document.getElementById("salin");
+  if(sb)sb.addEventListener("click",function(){var x=sb.dataset.teks;
+    (navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject()).then(function(){sb.textContent="Tersalin";},function(){sb.textContent="Salin manual dari layar";});});
+
+  var K="riwayat_prediksi_film",L=[];
+  try{L=JSON.parse(localStorage.getItem(K)||"[]");}catch(e){L=[];}
+  var tk=document.getElementById("tiket");
+  if(tk&&tk.dataset.angka){L.unshift({a:+tk.dataset.angka,b:+tk.dataset.budget,g:tk.dataset.genre,m:tk.dataset.bulan,y:tk.dataset.tahun});L=L.slice(0,6);
+    try{localStorage.setItem(K,JSON.stringify(L));}catch(e){}}
+  var bn=["","Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+  if(L.length){document.getElementById("riwayat").hidden=false;
+    document.getElementById("daftar").innerHTML=L.map(function(i){return '<div class="rw"><b>US$ '+i.a.toLocaleString("id-ID")+'</b><span>'+i.g+', '+bn[+i.m]+' '+i.y+', budget US$ '+i.b.toLocaleString("id-ID")+'</span></div>';}).join("");}
+  document.getElementById("hapus").addEventListener("click",function(){try{localStorage.removeItem(K);}catch(e){}document.getElementById("riwayat").hidden=true;});
+})();
+</script>
+</body>
+</html>

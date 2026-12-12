@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prediksi Massal dari CSV | Cuan Film</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D1020;--card:#171B30;--line:#2A3052;--ink:#F2F4FA;--muted:#9AA3C4;--gold:#F2B632;--err:#FF8A80}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;background:radial-gradient(900px 420px at 78% -80px,rgba(242,182,50,.2),transparent 70%),var(--bg)}
+.pita{height:16px;background:repeating-linear-gradient(90deg,var(--bg) 0 14px,transparent 14px 28px),var(--gold)}
+.wrap{max-width:1000px;margin:0 auto;padding:32px 20px 60px}
+h1{font:800 clamp(28px,5vw,44px)/1.05 "Bricolage Grotesque",sans-serif;margin:0 0 8px}
+a{color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:20px}
+code{background:#0F1328;padding:2px 6px;border-radius:6px;font-size:14px}
+input[type=file]{display:block;margin:12px 0;color:var(--muted)}
+button,.unduh{background:var(--gold);color:#1A1405;border:0;border-radius:10px;padding:11px 18px;font:700 15px Figtree,sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
+.galat{background:rgba(255,138,128,.1);border-left:4px solid var(--err);padding:10px 14px;border-radius:8px;color:var(--err);margin-top:16px}
+.gulir{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:600}
+td.hasil{color:var(--gold);font-weight:600}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="pita" aria-hidden="true"></div>
+<main class="wrap">
+  <a href="/">&larr; Kembali ke prediksi satu film</a>
+  <h1 style="margin-top:14px">Prediksi massal dari CSV</h1>
+  <p style="color:var(--muted);max-width:60ch">Unggah file CSV berisi banyak film sekaligus (maksimal 500 baris), lalu unduh hasil estimasi pendapatannya.</p>
+
+  {% if err_model %}<div class="galat" role="alert">Model gagal dimuat: {{ err_model }}</div>{% endif %}
+
+  <section class="card">
+    <h2 style="margin:0 0 8px;font:800 20px 'Bricolage Grotesque',sans-serif">1. Siapkan file</h2>
+    <p style="margin:0 0 10px">Kolom yang wajib ada: {% for k in kolom %}<code>{{ k }}</code> {% endfor %}</p>
+    <p style="margin:0;color:var(--muted);font-size:14px">Isi <code>main_genre</code> dengan Drama, Comedy, Action, Adventure, Horror, Crime, Thriller, atau Lainnya. Isi <code>bahasa</code> dengan en, fr, ru, es, hi, ja, atau lainnya. <code>has_collection</code> diisi 1 (seri film) atau 0.</p>
+    <p><a href="/contoh.csv">Unduh contoh file CSV</a></p>
+    <h2 style="margin:16px 0 0;font:800 20px 'Bricolage Grotesque',sans-serif">2. Unggah</h2>
+    <form method="post" enctype="multipart/form-data">
+      <input type="file" name="berkas" accept=".csv" required aria-label="File CSV">
+      <button type="submit">Prediksi semua baris</button>
+    </form>
+    {% for g in galat %}<div class="galat" role="alert">{{ g }}</div>{% endfor %}
+  </section>
+
+  {% if tabel %}
+  <section class="card">
+    <h2 style="margin:0;font:800 20px 'Bricolage Grotesque',sans-serif">Hasil ({{ total }} film)</h2>
+    <p style="color:var(--muted);font-size:14px">Tabel menampilkan paling banyak 50 baris pertama. File unduhan memuat semua baris.</p>
+    <a class="unduh" href="data:text/csv;charset=utf-8,{{ csv_hasil|urlencode }}" download="hasil_prediksi.csv">Unduh hasil (CSV)</a>
+    <div class="gulir"><table>
+      <thead><tr>{% for k in tabel[0].keys() %}<th>{{ k }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for baris in tabel %}<tr>{% for k, v in baris.items() %}<td {% if k == 'estimasi_pendapatan_usd' %}class="hasil"{% endif %}>{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+  {% endif %}
+</main>
+</body>
+</html>
